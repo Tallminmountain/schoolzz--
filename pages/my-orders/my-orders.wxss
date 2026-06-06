@@ -1,0 +1,24 @@
+.container { background: #F5F5F5; min-height: 100vh; padding: 16rpx 0; }
+.order-card { background: #fff; margin: 0 24rpx 20rpx; border-radius: 16rpx; overflow: hidden; }
+.order-header { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 24rpx; border-bottom: 1rpx solid #F5F5F5; }
+.order-id { font-size: 24rpx; color: #999; }
+.order-status { font-size: 26rpx; font-weight: 600; color: #4A90D9; }
+.order-status.done { color: #07C160; }
+.order-status.cancel { color: #999; }
+.order-items { padding: 16rpx 24rpx; }
+.order-item { display: flex; align-items: center; margin-bottom: 12rpx; }
+.order-item:last-child { margin-bottom: 0; }
+.oi-img { width: 100rpx; height: 100rpx; border-radius: 8rpx; margin-right: 16rpx; flex-shrink: 0; }
+.oi-info { flex: 1; min-width: 0; }
+.oi-title { font-size: 26rpx; color: #333; display: block; }
+.oi-price { font-size: 24rpx; color: #999; margin-top: 4rpx; }
+.order-footer { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 24rpx; border-top: 1rpx solid #F5F5F5; }
+.order-time { font-size: 22rpx; color: #ccc; flex: 1; }
+.order-actions { display: flex; gap: 12rpx; margin-right: 16rpx; }
+.order-btn { padding: 8rpx 24rpx; border-radius: 24rpx; font-size: 24rpx; border: 1rpx solid #ddd; color: #666; }
+.order-btn.primary { border-color: #4A90D9; color: #4A90D9; font-weight: 600; }
+.order-total { font-size: 28rpx; color: #4A90D9; font-weight: 700; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; }
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-title { font-size: 32rpx; font-weight: 600; color: #333; margin-bottom: 12rpx; }
+.empty-desc { font-size: 26rpx; color: #999; }

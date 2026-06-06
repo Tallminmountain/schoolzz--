@@ -1,0 +1,32 @@
+<!--pages/messages/messages.wxml-->
+<view class="container">
+  <!-- 操作栏 -->
+  <view class="action-bar" wx:if="{{messageList.length > 0}}" bindtap="clearMessages">
+    <text class="clear-text">清空消息</text>
+  </view>
+
+  <view class="message-list" wx:if="{{messageList.length > 0}}">
+    <view class="message-item {{item.unread ? 'unread' : ''}}" wx:for="{{messageList}}" wx:key="id" data-index="{{index}}" bindtap="onMessageTap">
+      <view class="msg-avatar-wrap">
+        <image wx:if="{{item.type === 'chat'}}" class="msg-avatar" src="{{item.icon || '/images/logo.png'}}" mode="aspectFill" />
+        <view wx:else class="msg-avatar-system"><text>{{item.icon}}</text></view>
+        <view class="unread-dot" wx:if="{{item.unread}}"></view>
+      </view>
+      <view class="msg-content">
+        <view class="msg-header">
+          <text class="msg-title">{{item.title}}</text>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+        <text class="msg-text">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">💬</text>
+    <text class="empty-title">暂无消息</text>
+    <text class="empty-desc">发布商品后会收到买家的消息哦</text>
+  </view>
+
+  <view style="height: 120rpx;"></view>
+</view>

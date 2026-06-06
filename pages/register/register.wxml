@@ -1,0 +1,55 @@
+<!-- register.wxml -->
+<view class="container">
+  <image class="logo" src="/images/logo.png" />
+  <text class="app-name">校转转</text>
+  <text class="app-slogan">创建你的账号</text>
+
+  <form bindsubmit="onSubmit" class="form-wrap">
+    <view class="input-group">
+      <image class="input-icon" src="/images/id.png" />
+      <input class="input" type="text" name="username" placeholder="账号/手机号" />
+    </view>
+    <view class="input-group">
+      <image class="input-icon" src="/images/code.png" />
+      <input class="input" type="password" name="password" placeholder="密码（至少6位）" />
+    </view>
+
+    <!-- 学校选择 -->
+    <view class="form-group">
+      <text class="form-label">选择学校</text>
+      <view class="school-picker" bindtap="showSchool">
+        <text class="{{selectedSchool ? 'picker-text' : 'picker-placeholder'}}">{{selectedSchool || '选择你的学校'}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </view>
+
+    <button class="submit-btn" formType="submit">注册</button>
+  </form>
+
+  <view class="extra-options">
+    <text class="link-text" bindtap="goLogin">已有账号？去登录</text>
+  </view>
+
+  <view class="divider-section">
+    <view class="divider-line"></view>
+    <text class="divider-text">第三方登录</text>
+    <view class="divider-line"></view>
+  </view>
+
+  <view class="third-party-login">
+    <view class="third-party-item"><image class="third-party-icon" src="/images/qq.png" /><text class="third-party-name">QQ</text></view>
+    <view class="third-party-item"><image class="third-party-icon" src="/images/wx.png" /><text class="third-party-name">微信</text></view>
+    <view class="third-party-item"><image class="third-party-icon" src="/images/wb.png" /><text class="third-party-name">微博</text></view>
+  </view>
+
+  <!-- 学校选择弹窗 -->
+  <view class="picker-mask" wx:if="{{showSchoolPicker}}" bindtap="closePicker"></view>
+  <view class="picker-popup {{showSchoolPicker ? 'show' : ''}}">
+    <view class="picker-header"><text class="picker-title">选择学校</text><text class="picker-close" bindtap="closePicker">关闭</text></view>
+    <scroll-view scroll-y class="picker-list" style="max-height: 500rpx;">
+      <view class="picker-item {{selectedSchool === item ? 'active' : ''}}" wx:for="{{schools}}" wx:key="*this" data-index="{{index}}" bindtap="selectSchool">
+        <text>{{item}}</text><text wx:if="{{selectedSchool === item}}" class="picker-check">✅</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

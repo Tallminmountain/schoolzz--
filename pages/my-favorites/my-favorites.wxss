@@ -1,0 +1,13 @@
+.container { background: #F5F5F5; min-height: 100vh; padding: 16rpx; }
+.fav-grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.fav-card { width: 348rpx; background: #fff; border-radius: 16rpx; overflow: hidden; margin-bottom: 16rpx; }
+.fav-img { width: 348rpx; height: 348rpx; display: block; }
+.fav-info { padding: 16rpx; }
+.fav-title { font-size: 26rpx; color: #333; line-height: 1.4; height: 72rpx; margin-bottom: 12rpx; }
+.fav-bottom { display: flex; justify-content: space-between; align-items: center; }
+.fav-price { font-size: 32rpx; color: #4A90D9; font-weight: 700; }
+.unfav-btn { font-size: 22rpx; color: #999; padding: 6rpx 16rpx; border: 1rpx solid #eee; border-radius: 16rpx; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; }
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-title { font-size: 32rpx; font-weight: 600; color: #333; margin-bottom: 12rpx; }
+.empty-desc { font-size: 26rpx; color: #999; }

@@ -1,0 +1,49 @@
+<!-- login.wxml -->
+<view class="container">
+  <!-- Logo -->
+  <image class="logo" src="/images/logo.png" />
+  <text class="app-name">校转转</text>
+  <text class="app-slogan">校园闲置交易平台</text>
+
+  <!-- 表单 -->
+  <form bindsubmit="onSubmit" class="form-wrap">
+    <view class="input-group">
+      <image class="input-icon" src="/images/id.png" />
+      <input type="text" name="username" placeholder="账号/手机号" class="input" />
+    </view>
+
+    <view class="input-group">
+      <image class="input-icon" src="/images/code.png" />
+      <input type="password" name="password" placeholder="密码" class="input" />
+    </view>
+
+    <button class="submit-btn" formType="submit">登录</button>
+  </form>
+
+  <!-- 注册入口 -->
+  <view class="extra-options">
+    <text class="link-text" bindtap="goToRegister">还没有账号？去注册</text>
+  </view>
+
+  <!-- 第三方登录 -->
+  <view class="divider-section">
+    <view class="divider-line"></view>
+    <text class="divider-text">第三方登录</text>
+    <view class="divider-line"></view>
+  </view>
+
+  <view class="third-party-login">
+    <view class="third-party-item">
+      <image class="third-party-icon" src="/images/qq.png" />
+      <text class="third-party-name">QQ</text>
+    </view>
+    <view class="third-party-item">
+      <image class="third-party-icon" src="/images/wx.png" />
+      <text class="third-party-name">微信</text>
+    </view>
+    <view class="third-party-item">
+      <image class="third-party-icon" src="/images/wb.png" />
+      <text class="third-party-name">微博</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,22 @@
+<!--pages/my-listings/my-listings.wxml-->
+<view class="container">
+  <view class="list" wx:if="{{listings.length > 0}}">
+    <view class="item" wx:for="{{listings}}" wx:key="id">
+      <image class="item-img" src="{{item.image}}" mode="aspectFill" data-id="{{item.id}}" bindtap="goProduct" />
+      <view class="item-info" data-id="{{item.id}}" bindtap="goProduct">
+        <text class="item-title ellipsis">{{item.title}}</text>
+        <text class="item-price">¥{{item.price}}</text>
+        <text class="item-meta">{{item.views}}浏览 · {{item.wantCount}}想要</text>
+      </view>
+      <view class="item-actions">
+        <view class="tag tag-success">{{item.status}}</view>
+        <view class="del-btn" data-id="{{item.id}}" catchtap="deleteItem">删除</view>
+      </view>
+    </view>
+  </view>
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📦</text>
+    <text class="empty-title">还没有发布商品</text>
+    <view class="empty-btn" bindtap="goPublish">去发布</view>
+  </view>
+</view>

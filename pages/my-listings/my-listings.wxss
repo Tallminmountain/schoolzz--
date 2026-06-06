@@ -1,0 +1,13 @@
+.container { background: #F5F5F5; min-height: 100vh; padding: 16rpx 0; }
+.item { display: flex; align-items: center; background: #fff; padding: 20rpx 24rpx; margin: 0 24rpx 12rpx; border-radius: 16rpx; }
+.item-img { width: 140rpx; height: 140rpx; border-radius: 12rpx; margin-right: 20rpx; flex-shrink: 0; }
+.item-info { flex: 1; min-width: 0; }
+.item-title { font-size: 28rpx; font-weight: 600; color: #333; display: block; margin-bottom: 8rpx; }
+.item-price { font-size: 32rpx; color: #4A90D9; font-weight: 700; display: block; margin-bottom: 4rpx; }
+.item-meta { font-size: 22rpx; color: #999; }
+.item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12rpx; margin-left: 16rpx; }
+.del-btn { font-size: 24rpx; color: #999; padding: 4rpx 12rpx; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; }
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-title { font-size: 28rpx; color: #999; margin-bottom: 32rpx; }
+.empty-btn { background: linear-gradient(135deg, #4A90D9, #6BA5E7); color: #fff; padding: 16rpx 64rpx; border-radius: 40rpx; font-size: 28rpx; }

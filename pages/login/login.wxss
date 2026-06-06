@@ -1,0 +1,141 @@
+/* login.wxss */
+.container {
+  padding: 80rpx 60rpx;
+  background-color: #fff;
+  text-align: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.app-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #4A90D9;
+  margin-bottom: 8rpx;
+}
+
+.app-slogan {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 60rpx;
+}
+
+/* 表单 */
+.form-wrap {
+  width: 100%;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #eee;
+  border-radius: 16rpx;
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: #FAFAFA;
+}
+
+.input-group:focus-within {
+  border-color: #4A90D9;
+  background: #fff;
+}
+
+.input-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  opacity: 0.6;
+}
+
+.input {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #4A90D9, #6BA5E7);
+  color: #fff;
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-top: 16rpx;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(74, 144, 217, 0.3);
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+/* 注册入口 */
+.extra-options {
+  margin-top: 24rpx;
+  margin-bottom: 60rpx;
+}
+
+.link-text {
+  color: #4A90D9;
+  font-size: 26rpx;
+}
+
+/* 分割线 */
+.divider-section {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 40rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #eee;
+}
+
+.divider-text {
+  color: #999;
+  font-size: 24rpx;
+  padding: 0 24rpx;
+}
+
+/* 第三方登录 */
+.third-party-login {
+  display: flex;
+  justify-content: center;
+  gap: 80rpx;
+}
+
+.third-party-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.third-party-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-bottom: 12rpx;
+  border: 2rpx solid #eee;
+}
+
+.third-party-name {
+  font-size: 22rpx;
+  color: #999;
+}

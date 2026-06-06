@@ -1,0 +1,87 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-header">
+    <view class="location-btn" bindtap="changeLocation">
+      <image class="location-icon" src="/images/location-icon.png" />
+      <text>{{location}}</text>
+    </view>
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索你想要的宝贝" value="{{searchKey}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+    </view>
+    <view class="publish-btn" bindtap="goPublish">
+      <text>+发布</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-wrap">
+    <swiper class="banner-swiper" autoplay="true" interval="4000" circular="true" indicator-dots="true" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#4A90D9">
+      <swiper-item>
+        <view class="banner-item" style="background: linear-gradient(135deg, #4A90D9, #6BA5E7);">
+          <text class="banner-title">🎓 毕业季特惠</text>
+          <text class="banner-desc">学长学姐的宝藏好物等你来淘</text>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="banner-item" style="background: linear-gradient(135deg, #6B5BFF, #8B7BFF);">
+          <text class="banner-title">📚 教材低价出</text>
+          <text class="banner-desc">全新二手教材 低至1折</text>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="banner-item" style="background: linear-gradient(135deg, #FF9500, #FFB340);">
+          <text class="banner-title">🎁 好物置换</text>
+          <text class="banner-desc">闲置物品换起来 互惠互利</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-grid">
+    <view class="category-item {{currentCategory === item.name ? 'active' : ''}}" wx:for="{{categories}}" wx:key="name" data-name="{{item.name}}" bindtap="selectCategory">
+      <image class="category-icon" src="{{item.icon}}" />
+      <text class="category-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 排序栏 -->
+  <view class="sort-bar">
+    <text class="sort-item {{currentSort === 'default' ? 'active' : ''}}" data-sort="default" bindtap="switchSort">推荐</text>
+    <text class="sort-item {{currentSort === 'newest' ? 'active' : ''}}" data-sort="newest" bindtap="switchSort">最新</text>
+    <text class="sort-item {{currentSort === 'price-asc' ? 'active' : ''}}" data-sort="price-asc" bindtap="switchSort">价格↑</text>
+    <text class="sort-item {{currentSort === 'price-desc' ? 'active' : ''}}" data-sort="price-desc" bindtap="switchSort">价格↓</text>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="section">
+    <view class="product-grid" wx:if="{{recommendList.length > 0}}">
+      <view class="product-card" wx:for="{{recommendList}}" wx:key="id" data-id="{{item.id}}" bindtap="goProduct">
+        <image class="product-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="product-info">
+          <text class="product-title ellipsis-2">{{item.title}}</text>
+          <view class="product-bottom">
+            <view class="product-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.price}}</text>
+              <text class="price-original" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+            </view>
+            <view class="product-meta">
+              <image class="seller-avatar" src="{{item.seller.avatar || '/images/logo.png'}}" />
+              <text class="seller-name">{{item.seller.name}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">暂无相关商品</text>
+    </view>
+  </view>
+
+  <view style="height: 120rpx;"></view>
+</view>

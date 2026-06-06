@@ -1,0 +1,20 @@
+<!--pages/my-favorites/my-favorites.wxml-->
+<view class="container">
+  <view class="fav-grid" wx:if="{{favorites.length > 0}}">
+    <view class="fav-card" wx:for="{{favorites}}" wx:key="id" data-id="{{item.id}}" bindtap="goProduct">
+      <image class="fav-img" src="{{item.image}}" mode="aspectFill" />
+      <view class="fav-info">
+        <text class="fav-title ellipsis-2">{{item.title}}</text>
+        <view class="fav-bottom">
+          <text class="fav-price">¥{{item.price}}</text>
+          <view class="unfav-btn" data-id="{{item.id}}" catchtap="removeFav">取消</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">🤍</text>
+    <text class="empty-title">还没有收藏商品</text>
+    <text class="empty-desc">去逛逛，发现喜欢的好物</text>
+  </view>
+</view>

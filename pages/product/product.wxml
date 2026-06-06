@@ -1,0 +1,97 @@
+<!--pages/product/product.wxml-->
+<view class="container" wx:if="{{product}}">
+  <!-- 图片轮播 -->
+  <view class="image-swiper">
+    <swiper class="swiper" circular="true" bindchange="onSwiperChange" current="{{currentImageIndex}}">
+      <swiper-item wx:for="{{product.images}}" wx:key="*this">
+        <image class="swiper-img" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-src="{{item}}" />
+      </swiper-item>
+    </swiper>
+    <view class="swiper-counter">{{currentImageIndex + 1}}/{{product.images.length}}</view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="product-info card">
+    <view class="price-row">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{product.price}}</text>
+      <text class="price-original" wx:if="{{product.originalPrice}}">¥{{product.originalPrice}}</text>
+      <view class="tag tag-primary" style="margin-left: 16rpx;">{{product.status}}</view>
+    </view>
+    <text class="product-title">{{product.title}}</text>
+    <view class="meta-row">
+      <text class="meta-item">👁️ {{product.views}}人浏览</text>
+      <text class="meta-item">❤️ {{product.wantCount}}人想要</text>
+      <text class="meta-item">⏰ {{product.time}}</text>
+    </view>
+  </view>
+
+  <!-- 商品描述 -->
+  <view class="card">
+    <text class="card-title">商品描述</text>
+    <text class="product-desc">{{product.desc}}</text>
+  </view>
+
+  <!-- 卖家信息 -->
+  <view class="card seller-card">
+    <text class="card-title">卖家信息</text>
+    <view class="seller-row">
+      <image class="seller-avatar" src="{{product.seller.avatar || '/images/logo.png'}}" />
+      <view class="seller-info">
+        <text class="seller-name">{{product.seller.name}}</text>
+        <text class="seller-id">学号：{{product.seller.studentId}}</text>
+      </view>
+      <view class="seller-rating">
+        <text class="rating-star">⭐</text>
+        <text class="rating-value">{{product.seller.rating}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品属性 -->
+  <view class="card">
+    <view class="info-item">
+      <text class="info-label">分类</text>
+      <text class="info-value">{{product.category}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="info-item">
+      <text class="info-label">成色</text>
+      <text class="info-value">{{product.condition || '九成新'}}</text>
+    </view>
+  </view>
+
+  <!-- 相关推荐 -->
+  <view class="card" wx:if="{{relatedProducts.length > 0}}">
+    <text class="card-title">相关推荐</text>
+    <scroll-view scroll-x class="related-scroll">
+      <view class="related-item" wx:for="{{relatedProducts}}" wx:key="id" data-id="{{item.id}}" bindtap="goRelated">
+        <image class="related-img" src="{{item.image}}" mode="aspectFill" />
+        <text class="related-title ellipsis">{{item.title}}</text>
+        <text class="related-price">¥{{item.price}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view style="height: 140rpx;"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <view class="bar-icon-btn" bindtap="toggleFavorite">
+        <text class="bar-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+        <text class="bar-icon-text">收藏</text>
+      </view>
+      <view class="bar-icon-btn" bindtap="contactSeller">
+        <text class="bar-icon">💬</text>
+        <text class="bar-icon-text">联系TA</text>
+      </view>
+    </view>
+    <view class="bar-right">
+      <view class="bar-btn want-btn" bindtap="wantToBuy">求购</view>
+      <view class="bar-btn cart-btn" bindtap="addToCart">加入购物车</view>
+    </view>
+  </view>
+</view>
+
+<view class="loading-state" wx:else><text>加载中...</text></view>

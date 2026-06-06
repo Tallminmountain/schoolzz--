@@ -1,0 +1,54 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息头部 -->
+  <view class="profile-header">
+    <view class="user-row" bindtap="{{isLoggedIn ? 'changeAvatar' : 'goLogin'}}">
+      <view class="avatar-wrap">
+        <image wx:if="{{userInfo.avatarUrl}}" class="avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-default">
+          <text>{{isLoggedIn ? (userInfo.nickname[0] || '用') : '?'}}</text>
+        </view>
+        <view class="avatar-badge" wx:if="{{isLoggedIn}}">📷</view>
+      </view>
+      <view class="user-info">
+        <text class="nickname" bindtap="editNickname">{{userInfo.nickname || '点击登录'}}</text>
+        <text class="student-id" wx:if="{{isLoggedIn}}">学号：{{userInfo.studentId}}</text>
+        <text class="school-name" wx:if="{{isLoggedIn}}">🏫 {{userInfo.school}}</text>
+        <text class="login-hint" wx:else>点击登录/注册，开启校园交易</text>
+      </view>
+    </view>
+
+    <!-- 数据统计 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.following}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.followers}}</text>
+        <text class="stat-label">粉丝</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.posts}}</text>
+        <text class="stat-label">发布</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" wx:for="{{menuList}}" wx:key="title" data-index="{{index}}" bindtap="onMenuTap">
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-text">{{item.title}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" wx:if="{{isLoggedIn}}" bindtap="logout">退出登录</view>
+
+  <view class="version">校转转 v1.0.0</view>
+  <view style="height: 120rpx;"></view>
+</view>
